@@ -17,6 +17,18 @@ export interface MatchAlgorithmOptions {
   matchAlgorithm?: MatchAlgorithm
 }
 
+export interface CommentNotationOptions extends MatchAlgorithmOptions {
+  /**
+   * Remove lines that become empty after removing the notation comment.
+   *
+   * When set to `false`, standalone notation comment lines are preserved as empty lines
+   * and target their own line instead of shifting to the following line.
+   *
+   * @default true
+   */
+  removeEmptyLines?: boolean
+}
+
 export function createCommentNotationTransformer(
   name: string,
   regex: RegExp,
@@ -28,9 +40,14 @@ export function createCommentNotationTransformer(
     lines: Element[],
     index: number,
   ) => boolean,
-  matchAlgorithm: MatchAlgorithm | undefined,
+  matchAlgorithmOrOptions?: MatchAlgorithm | CommentNotationOptions,
 ): ShikiTransformer {
-  matchAlgorithm ??= 'v3'
+  const matchAlgorithm = (typeof matchAlgorithmOrOptions === 'string'
+    ? matchAlgorithmOrOptions
+    : matchAlgorithmOrOptions?.matchAlgorithm) ?? 'v3'
+  const removeEmptyLines = (typeof matchAlgorithmOrOptions === 'object'
+    ? matchAlgorithmOrOptions?.removeEmptyLines
+    : undefined) ?? true
 
   return {
     name,
@@ -56,7 +73,7 @@ export function createCommentNotationTransformer(
           .replace(regex, '')
           .trim()
           .length === 0
-        if (comment.isLineCommentOnly && isStandaloneNotation && matchAlgorithm !== 'v1')
+        if (comment.isLineCommentOnly && isStandaloneNotation && matchAlgorithm !== 'v1' && removeEmptyLines)
           lineIdx++
 
         let replaced = false
@@ -82,7 +99,7 @@ export function createCommentNotationTransformer(
         if (isEmpty)
           comment.info[1] = ''
 
-        if (isEmpty && comment.isLineCommentOnly) {
+        if (isEmpty && comment.isLineCommentOnly && removeEmptyLines) {
           linesToRemove.push(comment.line)
         }
         else if (isEmpty && comment.isJsxStyle) {

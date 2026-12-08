@@ -100,6 +100,24 @@ console.log('highlighted') // [!code hl]
 console.log('not highlighted')
 ```
 
+## Removing Empty Lines
+
+By default (`removeEmptyLines: true`), when a line contains only a notation comment (e.g. `// [!code highlight]` or `// [!code ++]`), the comment line is removed after stripping the notation and targets the following line (in `v3`).
+
+If you want to keep those lines as empty lines and apply the notation to the line itself (for example, to highlight or diff blank lines), pass `removeEmptyLines: false` to the notation transformer:
+
+```ts
+const html = await codeToHtml(code, {
+  lang: 'ts',
+  theme: 'nord',
+  transformers: [
+    transformerNotationDiff({
+      removeEmptyLines: false,
+    }),
+  ],
+})
+```
+
 ## Transformers
 
 ### `transformerNotationDiff`

@@ -1,8 +1,8 @@
 import type { ShikiTransformer } from '@shikijs/types'
-import type { MatchAlgorithmOptions } from '../shared/notation-transformer'
+import type { CommentNotationOptions } from '../shared/notation-transformer'
 import { transformerNotationMap } from './notation-map'
 
-export interface TransformerNotationFocusOptions extends MatchAlgorithmOptions {
+export interface TransformerNotationFocusOptions extends CommentNotationOptions {
   /**
    * Class for focused lines
    */
@@ -37,6 +37,7 @@ export function transformerNotationFocus(
       classActivePre,
       classActiveCode,
       matchAlgorithm: options.matchAlgorithm,
+      removeEmptyLines: options.removeEmptyLines,
     },
     '@shikijs/transformers:notation-focus',
   )

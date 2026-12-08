@@ -1,4 +1,5 @@
 export { createCommentNotationTransformer } from './shared/notation-transformer'
+export type { CommentNotationOptions, MatchAlgorithm, MatchAlgorithmOptions } from './shared/notation-transformer'
 
 export * from './transformers/compact-line-options'
 export * from './transformers/meta-highlight'

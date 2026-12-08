@@ -1,8 +1,8 @@
 import type { ShikiTransformer } from '@shikijs/types'
-import type { MatchAlgorithmOptions } from '../shared/notation-transformer'
+import type { CommentNotationOptions } from '../shared/notation-transformer'
 import { transformerNotationMap } from './notation-map'
 
-export interface TransformerNotationHighlightOptions extends MatchAlgorithmOptions {
+export interface TransformerNotationHighlightOptions extends CommentNotationOptions {
   /**
    * Class for highlighted lines
    */
@@ -38,6 +38,7 @@ export function transformerNotationHighlight(
       classActivePre,
       classActiveCode,
       matchAlgorithm: options.matchAlgorithm,
+      removeEmptyLines: options.removeEmptyLines,
     },
     '@shikijs/transformers:notation-highlight',
   )

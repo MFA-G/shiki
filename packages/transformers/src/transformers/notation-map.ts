@@ -1,10 +1,10 @@
 import type { ShikiTransformer } from '@shikijs/types'
-import type { MatchAlgorithmOptions } from '../shared/notation-transformer'
+import type { CommentNotationOptions } from '../shared/notation-transformer'
 import { createCommentNotationTransformer } from '../shared/notation-transformer'
 
 const RE_ESCAPE_SPECIAL = /[.*+?^${}()|[\]\\]/g
 
-export interface TransformerNotationMapOptions extends MatchAlgorithmOptions {
+export interface TransformerNotationMapOptions extends CommentNotationOptions {
   classMap?: Record<string, string | string[]>
   /**
    * Class added to the <pre> element when the current code has diff
@@ -46,6 +46,9 @@ export function transformerNotationMap(
         this.addClassToHast(this.code, classActiveCode)
       return true
     },
-    options.matchAlgorithm,
+    {
+      matchAlgorithm: options.matchAlgorithm,
+      removeEmptyLines: options.removeEmptyLines,
+    },
   )
 }
